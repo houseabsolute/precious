@@ -59,10 +59,10 @@ repository = "https://github.com/houseabsolute/precious"
 version = "1.0.0"
 
 [workspace.dependencies]
-anyhow = { version = "1.0.104", default-features = false }
-bon = { version = "3.10.1", default-features = false }
+anyhow = { version = "1.0.105", default-features = false }
+bon = { version = "3.10.3", default-features = false }
 camino = { version = "1.2", features = ["serde1"] }
-clap = { version = "4.6.7", default-features = false, features = [
+clap = { version = "4.6.10", default-features = false, features = [
     "cargo",
     "derive",
     "error-context",
@@ -71,16 +71,16 @@ clap = { version = "4.6.7", default-features = false, features = [
     "wrap_help",
 ] }
 comfy-table = { version = "8.0.1", default-features = false }
-env_logger = { version = "0.11.11", default-features = false }
+env_logger = { version = "0.11.13", default-features = false }
 fern = { version = "0.7.1", default-features = false, features = ["colored"] }
-filetime = { version = "0.2.29", default-features = false }
-ignore = { version = "0.4.33", default-features = false }
+filetime = { version = "0.2.30", default-features = false }
+ignore = { version = "0.4.35", default-features = false }
 indexmap = { version = "2.14.2", default-features = false, features = ["serde", "std"] }
 itertools = { version = "0.15.0", default-features = true }
-libc = { version = "0.2.189", default-features = false }
-log = { version = "0.4.34", default-features = false }
+libc = { version = "0.2.191", default-features = false }
+log = { version = "0.4.35", default-features = false }
 md5 = { version = "0.8.1", default-features = false }
-mitsein = { version = "0.9.0", default-features = false, features = ["itertools", "std"] }
+mitsein = { version = "0.10.0", default-features = false, features = ["itertools", "std"] }
 pathdiff = { version = "0.2.3", default-features = false }
 precious-core = { version = "1.0.0", path = "./precious-core" }
 precious-helpers = { version = "1.0.0", path = "./precious-helpers" }
@@ -88,19 +88,19 @@ precious-testhelper = { path = "./precious-testhelper" }
 pretty_assertions = { version = "1.4.1", default-features = true }
 pushd = { version = "0.0.2", default-features = false }
 rayon = { version = "1.12.0", default-features = false }
-regex = { version = "1.13.1", default-features = true }
-serde = { version = "1.0.229", default-features = true, features = ["derive"] }
-serde_json = { version = "1.0.151", default-features = false, features = ["std"] }
+regex = { version = "1.13.2", default-features = true }
+serde = { version = "1.0.230", default-features = true, features = ["derive"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["std"] }
 serial_test = { version = "4.0.1", default-features = false }
 tempfile = { version = "3.27.0", default-features = false }
-test-case = { version = "3.4.0", default-features = false }
+test-case = { version = "3.4.1", default-features = false }
 thiserror = { version = "2.0.21", default-features = true }
-toml = { version = "1.1.6", default-features = false, features = [
+toml = { version = "1.2.3", default-features = false, features = [
     "parse",
     "preserve_order",
     "serde",
 ] }
-which = { version = "8.0.6", default-features = false, features = ["real-sys"] }
+which = { version = "8.0.7", default-features = false, features = ["real-sys"] }
 
 [workspace.lints.clippy]
 fallible_impl_from = "deny"
