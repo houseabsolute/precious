@@ -73,7 +73,6 @@ clap = { version = "4.6.10", default-features = false, features = [
 comfy-table = { version = "8.0.1", default-features = false }
 env_logger = { version = "0.11.13", default-features = false }
 fern = { version = "0.7.1", default-features = false, features = ["colored"] }
-filetime = { version = "0.2.30", default-features = false }
 ignore = { version = "0.4.35", default-features = false }
 indexmap = { version = "2.14.2", default-features = false, features = ["serde", "std"] }
 itertools = { version = "0.15.0", default-features = true }

@@ -30,7 +30,6 @@ toml.workspace = true
 which.workspace = true
 
 [dev-dependencies]
-filetime.workspace = true
 precious-testhelper.workspace = true
 pretty_assertions.workspace = true
 pushd.workspace = true

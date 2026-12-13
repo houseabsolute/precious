@@ -1215,7 +1215,7 @@ mod tests {
     use precious_testhelper as testhelper;
     use pretty_assertions::assert_eq;
     use serial_test::{parallel, serial};
-    use std::env;
+    use std::{env, fs, time};
     use test_case::test_case;
     use testhelper::TestHelper;
 
@@ -2028,7 +2028,15 @@ mod tests {
         assert!(prev.is_some());
         assert!(!command.paths_were_changed(prev.clone().unwrap())?);
 
-        filetime::set_file_mtime(&file, filetime::FileTime::from_unix_time(0, 0))?;
+        let tomorrow = time::SystemTime::now()
+            .checked_add(time::Duration::new(86400, 0))
+            .unwrap();
+        fs::set_times(
+            &file,
+            fs::FileTimes::new()
+                .set_accessed(tomorrow)
+                .set_modified(tomorrow),
+        )?;
         assert!(!command.paths_were_changed(prev.unwrap())?);
 
         Ok(())
