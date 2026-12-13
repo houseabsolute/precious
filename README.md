@@ -159,9 +159,9 @@ There are three configuration keys for command invocation. All of them are optio
 specified, `precious` defaults to this:
 
 ```toml
-invoke      = "per-file"
+invoke = "per-file"
 working-dir = "root"
-path-args   = "file"
+path-args = "file"
 ```
 
 This runs the command once per file with the working directory for the command as the project root.
@@ -503,7 +503,7 @@ Labels work as follows:
   ```toml
   [commands.some-command]
   # ...
-  labels = [ "default", "some-label" ]
+  labels = ["default", "some-label"]
   ```
 
 #### Default Exclusions
@@ -662,10 +662,10 @@ If you want to run the command without passing the path being operated on to the
 `invoke = "per-dir"`, `working-dir = "dir"`, and `path-args = "none"`:
 
 ```toml
-include     = "**/*.rs"
-invoke      = "per-dir"
+include = "**/*.rs"
+invoke = "per-dir"
 working-dir = "dir"
-path-args   = "none"
+path-args = "none"
 ```
 
 ### You want a command to exclude an entire directory (tree) except for one or more files
@@ -674,13 +674,10 @@ Use an ignore pattern starting with `!` in the `exclude` list:
 
 ```toml
 [commands.rustfmt]
-type    = "both"
+type = "both"
 include = "**/*.rs"
-exclude = [
-    "path/to/dir",
-    "!path/to/dir/included.rs",
-]
-cmd     = ["rustfmt"]
+exclude = ["path/to/dir", "!path/to/dir/included.rs"]
+cmd = ["rustfmt"]
 lint-flags = "--check"
 ok-exit-codes = [0]
 lint-failure-exit-codes = [1]
@@ -790,10 +787,7 @@ There is no supported way to restore the old (broken) behavior. If you need fine
 over which files inside a directory are excluded, use negation patterns:
 
 ```toml
-exclude = [
-    "target",
-    "!target/some/important/file.rs",
-]
+exclude = ["target", "!target/some/important/file.rs"]
 ```
 
 ## Build Status

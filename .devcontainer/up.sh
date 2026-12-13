@@ -8,10 +8,11 @@
 # container starts before the listener is really up, the event is missed and
 # the CLI waits forever. It gets stuck in one very specific place - right after
 # printing "Container started", with the container running but before any
-# lifecycle command has run. Re-running works, because the container then
-# already exists and the CLI never waits for an event. That is only true if the
-# retry does not remove the container, so retries drop the
-# --remove-existing-container flag. See the retry loop below.
+# lifecycle command has run. Re-running always works, because the container
+# then already exists and the CLI never waits for an event. That's only true if
+# the re-run keeps that container, so retries drop the
+# `--remove-existing-container` flag that `just rebuild` passes. The stuck
+# attempt already replaced the old container, so the rebuild has done its job.
 #
 # This is https://github.com/devcontainers/cli/issues/1236, still open as of
 # CLI 0.88.0. Drop this wrapper once it's fixed upstream.
@@ -70,11 +71,10 @@ trap 'rm -f "$log"' EXIT
 # True while the CLI is stuck waiting for a start event it will never see.
 is_stuck() {
     [ "$(($(date +%s) - $(stat -c %Y "$log")))" -ge "$idle_timeout" ] &&
-        tail -n 1 "$log" | grep -q 'Container started$'
+        grep -q 'Container started$' <<<"$(tail -n 1 "$log")"
 }
 
 args=("$@")
-
 for attempt in $(seq 1 "$max_attempts"); do
     : >"$log"
 
@@ -103,17 +103,15 @@ for attempt in $(seq 1 "$max_attempts"); do
         exit "$status"
     fi
 
-    # A stuck attempt has already removed the old container and created a new
-    # one. If the retry removed the container again, the CLI would have to wait
-    # for a start event again and could get stuck the same way. Without the
-    # flag, the retry reuses the container that the stuck attempt created.
-    kept=()
+    retry_args=()
     for arg in "${args[@]}"; do
-        if [ "$arg" != "--remove-existing-container" ]; then
-            kept+=("$arg")
-        fi
+        case "$arg" in
+        # No other flag starts with either name, so a prefix match is safe.
+        --remove-existing-container* | --removeExistingContainer*) ;;
+        *) retry_args+=("$arg") ;;
+        esac
     done
-    args=("${kept[@]}")
+    args=("${retry_args[@]}")
 
     if [ "$attempt" -lt "$max_attempts" ]; then
         echo "devcontainer up is stuck waiting for the container start event," \
